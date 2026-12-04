@@ -142,6 +142,13 @@ def load_epub(path: str) -> LoadedBook:
             for attr in ("style", "color", "bgcolor"):
                 tag.attrs.pop(attr, None)
 
+        # Qt's rich text renderer does not load the book's stylesheets. Give
+        # tables visible borders even when their original borders were in CSS.
+        for table in soup.find_all("table"):
+            table["border"] = "1"
+            table["cellspacing"] = "0"
+            table["cellpadding"] = "4"
+
         # Old-style <a name="x"> anchors
         for a in soup.find_all("a", attrs={"name": True}):
             key = f"c{i}_{a['name']}"
