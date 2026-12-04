@@ -1,26 +1,13 @@
 # Ebooks Reader: context for the assistant
 
-Features, usage, structure, build and release: see README.md. This file only holds working
-rules, the reasons behind design decisions, quirks, and the roadmap.
+Features, usage, structure, build and release: see README.md. Working rules for
+agents are in AGENTS.md. This file holds design decisions, quirks, verification
+status, and the roadmap.
 
-Windows desktop e-book reader, Python 3.12, PySide6 (Qt), uv. Repo (public, the update check
-needs that): https://github.com/SaviolaX/ebook_reader. EPUB, FB2 and PDF (FB2 and PDF: code done, checks on real books pending).
-Released: 0.3.1. Next release number is the owner's choice (0.4.0 suggested). Goal: 1.0.0.
-
-## How to work with me (the user)
-- I run everything in Git Bash on Windows and copy-paste your commands.
-- Give code as bash commands: `cat > file << 'EOF'` for new files, and Python patch scripts
-  (`uv run python - << 'EOF'`) for edits that assert each pattern matches exactly once and
-  write nothing if any pattern is missing.
-- Give a `git commit` command after each change.
-- Ask questions when something is unclear. Don't guess my book's markup: ask for the HTML.
-- Don't claim something works if you haven't tested it. You may test in a sandbox:
-  PySide6-Essentials runs there with QT_QPA_PLATFORM=offscreen (real clicks and keys via
-  QTest, a synthetic EPUB made with ebooklib). Windows-only behavior can't be tested there;
-  say what was not tested.
-- I do not edit the version by hand: `release.sh` does it. I only choose the number.
-- When a feature changes, update README.md in the same step. Keep this file short: no
-  feature lists that the README already has.
+Windows desktop e-book reader, Python 3.12, PySide6 (Qt), uv. EPUB, FB2 and PDF
+are implemented; real-book checks for FB2 and PDF remain to be confirmed. The
+repository must be public for the update check. See GitHub Releases for the
+latest published version; the owner chooses the next version. Goal: 1.0.0.
 
 ## Design decisions (and why)
 - Internal links open in a separate, reused window so I keep my place in the main text.
@@ -89,6 +76,8 @@ Released: 0.3.1. Next release number is the owner's choice (0.4.0 suggested). Go
   (it merges following bare text into the title line).
 - Qt's HTML subset is limited; the loader removes SVG, so SVG-wrapped images (often the
   cover) don't show (task 6).
+- EPUB stylesheets and inline styles are removed; tables receive explicit borders
+  so Qt can display their grid even when the original borders were CSS-only.
 - The whole book is one Qt document, so image-heavy books open slowly (about 2 s for my art
   book; the loader takes 0.18 s).
 - setHtml() fires a resize event while the new layout is unfinished, and the position
@@ -127,7 +116,7 @@ Goal: "I'm comfortable giving this to a stranger". Do tasks top to bottom unless
 says otherwise. Tick the box when done and commit this file.
 
 ### Phase 1: Ship what exists, add notes, clean up
-- [x] **1. Contents-tree follow feature.** Verified and released as 0.3.1.
+- [x] **1. Contents-tree follow feature.** Verified and released.
 - [x] **2. Notes per chapter and part.** Code and README are committed (`notes.py` + pytest,
   `notes_window.py` + Notes menu + tree markers). Pending: checks on real books. Ctrl+N lands
   on the current section; greyed/selected entries stay readable in every theme; flat

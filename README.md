@@ -3,9 +3,16 @@
 A simple desktop e-book reader for Windows, written in Python with PySide6 (Qt).
 Currently supports **EPUB**, **FB2** (`.fb2`, `.fb2.zip`, `.fbz`) and **PDF**; the code is structured so more formats can be added.
 
+The app is under active development on the way to 1.0. See
+[GitHub Releases](https://github.com/SaviolaX/ebook_reader/releases/latest) for
+the latest published Windows build. Further real-book checks, especially for FB2
+and PDF, are still to be confirmed. Design notes and the roadmap are in
+[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+
 ## Features
 
 - Continuous scrolling view of the whole book, with images
+- EPUB tables have visible borders even when the book defines them through CSS
 - EPUB and FB2 books work the same way: contents, footnotes in the linked window, images, notes, bookmarks, search
 - PDF books: pages with a page number under each one, zoom, your color themes, the PDF's own contents, bookmarks, Back / Forward and reading position, search and notes (no font settings)
 - Images open full-size in a separate viewer window (zoom, pan, save, copy, fullscreen)
@@ -201,6 +208,8 @@ ebooks-reader/
   make_icon.py          # generates icon.ico from icon.svg
   run_app.py            # entry point for PyInstaller
   release.sh            # bump version, tag and push a release
+  AGENTS.md             # working instructions for contributors and AI agents
+  PROJECT_CONTEXT.md    # design decisions, verification status and roadmap
   tests/                # pytest tests
   .github/workflows/release.yml  # builds and publishes releases on tags
   src/ebooks_reader/
